@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Apply for Leave - LeaveEase</title>
+    
+    <style>
+    	
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    padding: 40px 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #237a57;
+    margin-bottom: 10px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #444;
+}
+
+form {
+    max-width: 500px;
+    margin: auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #237a57;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #237a57;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #195e41;
+}
+
+a {
+    display: block;
+    text-align: center;
+    margin: 20px auto;
+    color: #237a57;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+p {
+    text-align: center;
+    margin-bottom: 15px;
+}
+    	
+    </style>
+</head>
+<body>
+
+    <h1>LeaveEase</h1>
+    <h2>Apply for Leave</h2>
+
+    <p th:if="${error}" th:text="${error}" style="color:red;"></p>
+
+    <form th:action="@{/employee/apply-leave}"
+          th:object="${leaveApplication}"
+          method="post">
+
+        <label>Leave Type:</label>
+
+        <select th:field="*{leaveType}" required>
+            <option value="">Select Leave Type</option>
+            <option value="CASUAL">Casual Leave</option>
+            <option value="SICK">Sick Leave</option>
+            <option value="ANNUAL">Annual Leave</option>
+            <option value="MATERNITY">Maternity Leave</option>
+            <option value="OTHER">Other</option>
+        </select>
+
+        <br><br>
+
+        <label>Start Date:</label>
+        <input type="date" th:field="*{startDate}" required>
+
+        <br><br>
+
+        <label>End Date:</label>
+        <input type="date" th:field="*{endDate}" required>
+
+        <br><br>
+
+        <label>Reason:</label>
+        <textarea th:field="*{reason}" rows="4"></textarea>
+
+        <br><br>
+
+        <button type="submit">Submit Application</button>
+
+    </form>
+
+    <br>
+
+    <a th:href="@{/employee/dashboard}">Back to Dashboard</a>
+
+</body>
+</html>

@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Applications - LeaveEase</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f6;
+            color: #333;
+            padding: 30px;
+        }
+
+        header {
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #237a57;
+            font-size: 28px;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            font-size: 23px;
+        }
+
+        .success {
+            background: #e2f3e9;
+            color: #237a57;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .error {
+            background: #fde8e8;
+            color: #b42318;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1300px;
+        }
+
+        th {
+            background: #237a57;
+            color: white;
+            padding: 14px;
+            text-align: left;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 13px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #f3faf6;
+        }
+
+        /* Status styles */
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .PENDING {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .APPROVED {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .REJECTED {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Action forms */
+        .action-form {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 140px;
+        }
+
+        input[type="text"] {
+            width: 150px;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: #237a57;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .approve-btn {
+            background: #237a57;
+        }
+
+        .approve-btn:hover {
+            background: #195e41;
+        }
+
+        .reject-btn {
+            background: #d9534f;
+        }
+
+        .reject-btn:hover {
+            background: #b52b27;
+        }
+
+        .processed {
+            color: #777;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            background: #e5ece8;
+            color: #237a57;
+            padding: 11px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #d5e4dc;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>LeaveEase | Admin</h1>
+    </header>
+
+    <h2>All Leave Applications</h2>
+
+    <p class="success"
+       th:if="${success}"
+       th:text="${success}">
+    </p>
+
+    <p class="error"
+       th:if="${error}"
+       th:text="${error}">
+    </p>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Application ID</th>
+                    <th>Employee Name</th>
+                    <th>Employee Code</th>
+                    <th>Department</th>
+                    <th>Leave Type</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Reason</th>
+                    <th>Applied Date</th>
+                    <th>Status</th>
+                    <th>Admin Remark</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="leave : ${applications}">
+
+                    <td th:text="${leave.leaveId}"></td>
+                    <td th:text="${leave.employee.empName}"></td>
+                    <td th:text="${leave.employee.empCode}"></td>
+
+                    <td th:text="${leave.employee.department != null ? leave.employee.department.deptName : 'Not assigned'}"></td>
+
+                    <td th:text="${leave.leaveType}"></td>
+                    <td th:text="${leave.startDate}"></td>
+                    <td th:text="${leave.endDate}"></td>
+                    <td th:text="${leave.reason}"></td>
+                    <td th:text="${leave.appliedDate}"></td>
+
+                    <td>
+                        <span class="status"
+                              th:classappend="${leave.status}"
+                              th:text="${leave.status}">
+                        </span>
+                    </td>
+
+                    <td th:text="${leave.adminRemark != null ? leave.adminRemark : '-'}"></td>
+
+                    <td>
+
+                        <div th:if="${leave.status == 'PENDING'}">
+
+                            <form th:action="@{/admin/approve/{id}(id=${leave.leaveId})}"
+                                  method="post"
+                                  class="action-form">
+
+                                <input type="text"
+                                       name="adminRemark"
+                                       placeholder="Enter remark">
+
+                                <button type="submit" class="approve-btn">
+                                    Approve
+                                </button>
+                            </form>
+
+                            <br>
+
+                            <form th:action="@{/admin/reject/{id}(id=${leave.leaveId})}"
+                                  method="post"
+                                  class="action-form">
+
+                                <input type="text"
+                                       name="adminRemark"
+                                       placeholder="Enter remark">
+
+                                <button type="submit" class="reject-btn">
+                                    Reject
+                                </button>
+                            </form>
+
+                        </div>
+
+                        <span class="processed"
+                              th:if="${leave.status != 'PENDING'}">
+                            Processed
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(applications)}">
+                    <td colspan="12" class="empty">
+                        No leave applications found.
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <a th:href="@{/admin/dashboard}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</body>
+</html>

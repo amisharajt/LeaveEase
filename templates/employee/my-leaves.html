@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Leave Applications - LeaveEase</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            padding: 30px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #237a57;
+            font-size: 28px;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            background-color: #237a57;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 13px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover td {
+            background-color: #f3faf6;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .PENDING {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .APPROVED {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .REJECTED {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .success {
+            color: #237a57;
+            background-color: #e2f3e9;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        .buttons {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .buttons a {
+            background-color: #237a57;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .buttons a:hover {
+            background-color: #195e41;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <h1>LeaveEase</h1>
+    </header>
+
+    <h2>My Leave Applications</h2>
+
+    <p class="success"
+       th:if="${success}"
+       th:text="${success}">
+    </p>
+
+    <div class="container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Leave Type</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Applied Date</th>
+                    <th>Status</th>
+                    <th>Admin Remark</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="leave : ${applications}">
+
+                    <td th:text="${leave.leaveId}"></td>
+
+                    <td th:text="${leave.leaveType}"></td>
+
+                    <td th:text="${leave.startDate}"></td>
+
+                    <td th:text="${leave.endDate}"></td>
+
+                    <td th:text="${leave.appliedDate}"></td>
+
+                    <td>
+                        <span class="status"
+                              th:classappend="${leave.status}"
+                              th:text="${leave.status}">
+                        </span>
+                    </td>
+
+                    <td th:text="${leave.adminRemark != null ? leave.adminRemark : '-'}"></td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(applications)}">
+                    <td colspan="7" class="empty">
+                        You haven't submitted any leave applications yet.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="buttons">
+
+        <a th:href="@{/employee/apply-leave}">
+            Apply for Leave
+        </a>
+
+        <a th:href="@{/employee/dashboard}">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

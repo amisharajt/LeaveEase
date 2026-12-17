@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Employee - LeaveEase</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f6;
+            color: #333;
+            padding: 30px 15px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #237a57;
+            font-size: 30px;
+        }
+
+        .form-container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        h2 {
+            color: #237a57;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            border-color: #237a57;
+            box-shadow: 0 0 4px rgba(35, 122, 87, 0.2);
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #237a57;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #195e41;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #237a57;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 500px) {
+            .form-container {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>LeaveEase | Admin</h1>
+    </header>
+
+    <div class="form-container">
+
+        <h2>Add New Employee</h2>
+
+        <form th:action="@{/admin/save-employee}"
+              th:object="${employee}"
+              method="post">
+
+            <div class="form-group">
+                <label>Employee Code:</label>
+                <input type="text" th:field="*{empCode}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Employee Name:</label>
+                <input type="text" th:field="*{empName}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" th:field="*{email}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone:</label>
+                <input type="text" th:field="*{phone}">
+            </div>
+
+            <div class="form-group">
+                <label>Password:</label>
+                <input type="password" th:field="*{password}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Designation:</label>
+                <input type="text" th:field="*{designation}">
+            </div>
+
+            <div class="form-group">
+                <label>Salary:</label>
+                <input type="number" step="0.01" th:field="*{salary}">
+            </div>
+
+            <div class="form-group">
+                <label>Joining Date:</label>
+                <input type="date" th:field="*{joiningDate}">
+            </div>
+
+            <div class="form-group">
+                <label>Department:</label>
+
+                <select name="deptId" required>
+                    <option value="">Select Department</option>
+
+                    <option th:each="dept : ${departments}"
+                            th:value="${dept.deptId}"
+                            th:text="${dept.deptName}">
+                    </option>
+                </select>
+            </div>
+
+            <button type="submit">Save Employee</button>
+
+        </form>
+
+        <a th:href="@{/admin/employees}" class="back-link">
+            ← Back to Employees
+        </a>
+
+    </div>
+
+</body>
+</html>
